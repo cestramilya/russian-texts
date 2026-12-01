@@ -1,0 +1,26 @@
+# heavy artifacts: embeddings, checkpoints, prediction runs
+cache/
+cache_v5/
+runs/
+runs_v5/
+results_v5/
+data/
+
+# python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# latex
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.spl
+
+# os
+.DS_Store
+Thumbs.db

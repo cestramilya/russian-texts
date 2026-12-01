@@ -1,0 +1,475 @@
+\documentclass[11pt,a4paper,twocolumn]{article}
+\usepackage{times,latexsym}
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm,columnsep=0.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{natbib}
+\usepackage{url}
+\usepackage{microtype}
+
+\captionsetup{font=small,labelfont=bf,labelsep=colon}
+\titleformat{\section}{\fontsize{12}{14}\selectfont\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\fontsize{11}{13}\selectfont\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\footnotesize Confidential TACL submission. DO NOT DISTRIBUTE.}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{0.4cm}
+\setlength{\parskip}{0pt}
+\bibpunct{(}{)}{;}{a}{,}{,}
+
+\begin{document}
+
+\twocolumn[
+\begin{@twocolumnfalse}
+\vspace*{0.2cm}
+\begin{center}
+{\fontsize{15}{18}\selectfont\bfseries Selection Without a Story: Why Extractive and\\[2pt] Abstractive Baselines Fail on Book-Length Russian Fiction,\\[2pt] and What to Add}
+
+\vspace{0.9cm}
+{\large Anonymous TACL submission}
+
+\vspace{0.3cm}
+{\small Paper under review. Author names omitted for anonymity.}
+\end{center}
+\vspace{0.6cm}
+\end{@twocolumnfalse}
+]
+
+\begin{center}
+\begin{minipage}{0.93\columnwidth}
+\centering{\fontsize{12}{14}\selectfont\bfseries Abstract}\\[4pt]
+{\fontsize{10}{12}\selectfont
+Book-length summarization is usually evaluated with lexical overlap against a human synopsis, and systems are compared on aggregate scores. We show that this comparison hides a structural failure. On a leakage-controlled corpus of 1,389 Russian literary works with Briefly.ru synopses, the strongest non-oracle baseline (a learned hierarchical extractor, HierExt) reaches ROUGE-2 F 9.08 against an extractive oracle ceiling of 27.39, recovers only 12.0\% of the gap between random selection and that ceiling over the 289 held-out documents, and ranks documents almost exactly like random selection ($\rho = 0.85$) rather than like the oracle ($\rho = 0.47$). Slice analysis locates the failure: performance depends on the compression ratio (5.65 $\rightarrow$ 17.84 from the most to the least compressed quartile) while the ceiling barely moves (25.51 $\rightarrow$ 29.12); reference names below rank 30 are missed in 54.3\% of cases; the final 10\% of long books contributes less than the reference requires. We trace these to one missing capability: baselines score sentences locally, inside 512-sentence windows, with no representation of which events and characters matter for the whole book. We test three inductive biases as minimal interventions. Book-level features restore the reference chronology profile (finale share in the most compressed quartile 5.0\% $\rightarrow$ 11.1\%, against 12.2\% in references) without a significant change in ROUGE; a post-hoc finale quota hurts; and semantic labels improve the training objective while lowering ROUGE, which shows that lexical metrics reward verbatim overlap rather than the generalisation the task needs. A ranking objective over hard negatives combined with the removal of trigram de-duplication raises ROUGE-2 F to 9.19 $\pm$ 0.06 against 9.08 $\pm$ 0.11 ($+0.10$, $p = 0.034$, five seeds per system, matched budget) on test and to 11.29 against 11.11 on validation ($+0.18$, $p = 0.094$), while ROUGE-L, BERTScore and character coverage stay within noise. We release the dataset, the diagnostic protocol, the slice tables, and the figures.\par}
+\end{minipage}
+\end{center}
+
+\vspace{0.3cm}
+
+\section{Introduction}
+
+A summary of a novel is not a long summary of a long document. It has to say who the story is about, what they want, what changes, and how it ends; it has to keep the order of events, because a plot told out of order is a different plot; and it has to be short, typically one or two pages for a text of 200,000 words. Systems that summarise books are therefore judged on two things at once: whether the selected or generated content covers the story, and whether it is phrased close enough to the reference to be scored. Automatic evaluation collapses both into lexical overlap \citep{lin2004}. That collapse is convenient, and it is also where the field's progress is hardest to read.
+
+This paper takes one language with a real book-length resource and asks what the strongest available extractive baseline actually does, where it fails, and whether the failure can be moved. Our corpus is a leakage-controlled collection of 1,389 Russian literary works with human-written synopses from Briefly.ru: 1,100 training documents, 154 for validation and 135 for test, grouped so that no book appears in two splits. We use an extractive oracle as the ceiling of what selection alone can reach, and random selection as the floor. The gap between them is what a selection method is supposed to close.
+
+The baseline is HierExt, a hierarchical sentence scorer trained on oracle sentences and applied to every sentence of the book. It is strong by the standards of the task: it beats TextRank, LexRank and Lead by a wide margin, it beats a fine-tuned mLongT5 by 4.19 ROUGE-2 points, it sees 100\% of the input, and its seed-to-seed standard deviation is 0.11. It is also, by our measurements, nearly blind to the book as a whole. Over the 289 held-out documents it recovers 12.0\% of the random-to-oracle gap, and its per-document ranking correlates at $\rho = 0.85$ with random selection and only $\rho = 0.47$ with the oracle. In other words, the scorer knows which sentences look like summary sentences; it does not know which sentences this book needs.
+
+We then do what a diagnostic paper should do: we localise the failure with slices (compression ratio, length, chapter structure, translation, orthography, name rank, position in the book), decompose the unreachable part of the reference, and only then test interventions, one at a time, on the same checkpoint, budget and tuning budget as the baseline. Three of the five interventions fail and are reported as failures. Two survive, and only in combination: a pairwise ranking objective over hard negatives, and the removal of the trigram de-duplication rule that the baseline uses at selection time. The combination is small but reproducible: $+0.10$ ROUGE-2 on test at $p = 0.034$ with five seeds per system and a matched word budget, $+0.18$ on validation at $p = 0.094$, with one of five test seeds regressing. We report it as a small effect, not as a breakthrough, and we show with three figures that the effect does not come from the mechanisms we hoped for (chronology, character coverage) but from the recovery of reference redundancy and from better ordering.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A diagnostic protocol that separates what a summarizer \emph{can} reach from what it \emph{selects}: an extractive oracle ceiling, an unreachability decomposition of reference sentences, and slices by compression, length, chapter structure, translation, orthography, name rank and position in the book.
+\item A mechanistic account of baseline failure on Russian book-length fiction, with a number for each mechanism (local scoring, no character memory, no plan, no rewrite layer).
+\item A minimal intervention with a measured, statistically significant gain (ranking objective over hard negatives plus removal of trigram de-duplication: $+0.10$ ROUGE-2, $p = 0.034$ on test, $+0.18$ on validation, $p = 0.094$, five seeds per system, matched budget), reported together with four negative results that locate where lexical metrics and the task disagree.
+\item A dataset and reference audit: 1,389 pairs, grouped splits, 212 verse pairs removed, 49 sources orthographically normalised, and an automated check of whether each reference sentence is supported by the source.
+\end{enumerate}
+
+\section{Dataset and reference audit}
+
+\subsection{The corpus}
+
+The corpus consists of Russian literary texts --- novels, novellas, short stories, plays and a small number of essays --- paired with synopses written for Briefly.ru, a site whose summaries are written for readers who want the plot without the book. Sources come from public libraries (Lib.ru and its mirrors) and are matched to synopses by title and author. The v6 release used here contains 1,389 pairs. Table~\ref{tab:data} gives the split sizes and length statistics.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Dataset statistics for the v6 release. Source and reference lengths are in words; sentences are counted after the segmentation used by all systems.}
+\label{tab:data}
+\begin{tabular}{lrrr}
+\toprule
+Split & Docs & Source words & Reference words \\
+\midrule
+Train & 1,100 & 45,219,544 & 1,128,442 \\
+Validation & 154 & 4,794,367 & 138,216 \\
+Test & 135 & 4,657,649 & 126,773 \\
+\midrule
+Total & 1,389 & 54,671,560 & 1,393,431 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Splits are grouped by work, not by document: a book, its synopsis and any duplicate editions stay in one split. Verse is removed (212 pairs), because a synopsis of a poem is a different genre of text; 49 sources whose orthography was inconsistent across editions are normalised, and the change is recorded per document. Reference sentences number 19,725 over the 289 held-out documents, which is the unit of the unreachability analysis in \S\ref{sec:protocol}.
+
+\subsection{What the references contain}
+
+A reference is not a compressed copy of the source. Of the 19,725 reference sentences in the held-out set, 30.3\% cannot be reached by extraction at all: no single source sentence gives a ROUGE-2 recall above 0.1 against them. The decomposition in Table~\ref{tab:unreach} shows why. Two thirds of the unreachable sentences are paraphrases or generalisations: the words exist in the source, but in different combinations (39.9\%) or as new lexical items that summarise rather than quote (36.7\%). Another 19.3\% have their bigrams scattered across the book, so no single sentence carries them. Only 4.1\% are meta-statements about the text, which no extractive system can produce by construction.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Composition of the 30.3\% of reference sentences that extraction cannot reach (19,725 reference sentences, 289 held-out documents). Categories are assigned by the best-matching source sentence.}
+\label{tab:unreach}
+\begin{tabular}{p{4.6cm}r}
+\toprule
+Category & Share (\%) \\
+\midrule
+Paraphrase: words present, combinations different & 39.9 \\
+New lexicon: generalisation, interpretation & 36.7 \\
+Bigrams present but scattered across the source & 19.3 \\
+Meta-statement about the text & 4.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This matters for evaluation. If roughly a third of the reference is unreachable by selection, then an extractive system is bounded well below the lexical ceiling, and a gain of a few tenths of a ROUGE point is a meaningful fraction of the reachable part, not a rounding error. It also explains why rewriting does not help as much as one would expect: the model that rewrites moves away from the reference's own wording, which is what the metric measures.
+
+\section{Diagnostic protocol}
+\label{sec:protocol}
+
+\paragraph{Oracle and floor.}
+We build an extractive oracle: for each document, a greedy selection of source sentences that maximises ROUGE-2 against the reference under the same word budget as the systems (900 words, fixed). The oracle is not a system, it is the best that any selection of source sentences could do under this budget, and it defines the ceiling. Random selection under the same budget defines the floor. The gap between them is the quantity a method is supposed to reduce.
+
+\paragraph{Unreachability.}
+For each reference sentence we compute the best ROUGE-2 recall achievable by any single source sentence, and we call the sentence unreachable if that recall is below 0.1. This separates two different failures: not selecting a reachable sentence (a selection error) and not being able to produce the sentence at all (a generation error).
+
+\paragraph{Slices.}
+We slice by compression ratio (reference words over source words, in quartiles), by source length, by chapter structure (where chapters are detectable), by translation status, by orthographic normalisation, by the frequency rank of names in the source, and by the relative position of selected sentences in the book. Each slice reports ROUGE-2 with a bootstrap interval, character coverage, the share of selected sentences from the final 10\% of the book, and the gap to the oracle in the same slice.
+
+\paragraph{Metrics.}
+We report ROUGE-1, ROUGE-2 and ROUGE-L F on lemmatised text (the primary metric), BERTScore F1 with a multilingual encoder, character coverage (the share of source characters reachable from the selected sentences), the density of extractive fragments, the share of novel 4-grams, and a coefficient of variation of sentence-level coherence scores. Length is held fixed at 900 words for every system, and we report the realised word count so that a gain cannot be a length artifact.
+
+\paragraph{Systems compared.}
+Besides HierExt we evaluate random selection, Lead (first sentences under the budget), TextRank and LexRank, both over full documents and over the same 512-sentence windows that HierExt uses, and two abstractive baselines fine-tuned on the corpus: mLongT5-base and ruT5-base with a hierarchical chunk-and-merge decoder (SummN). Large language models are excluded from the comparison on purpose: their published numbers are computed on different datasets and metrics, so they are discussed in related work rather than in the tables.
+
+\section{What baselines do and why they fail}
+\label{sec:failure}
+
+\subsection{Aggregate results}
+
+Table~\ref{tab:systems} gives the test-split results at a fixed budget. HierExt is the strongest non-oracle system. It beats the graph-based extractors by 1.2--1.3 ROUGE-2 points, Lead by 2.3, and the abstractive baselines by 4.2 (mLongT5) and 5.2 (ruT5 SummN). The oracle is 18.3 points above HierExt, and random selection is 2.7 points below it.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Test split, fixed budget (900 words). Extractive systems select source sentences; abstractive systems generate. Intervals are 95\% bootstrap over documents.}
+\label{tab:systems}
+\begin{tabular}{lrrrr}
+\toprule
+System & R-2 & R-1 & BERTScore & CharCov \\
+\midrule
+Extractive oracle & 27.39 & 51.84 & 87.70 & -- \\
+HierExt & \textbf{9.08} & 41.36 & 86.14 & 74.7 \\
+\hspace{1em}+ rank + no block & \textbf{9.19} & 41.32 & 86.12 & 74.1 \\
+TextRank & 7.83 & 39.19 & 85.75 & 60.0 \\
+LexRank & 7.78 & 38.27 & 85.68 & 59.9 \\
+Lead & 6.77 & 35.51 & 85.18 & 53.4 \\
+Random & 6.37 & 37.16 & 85.38 & -- \\
+mLongT5-base & 4.89 & 30.17 & 83.63 & 41.8 \\
+ruT5 SummN & 3.85 & 27.93 & 83.81 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The ranking carries almost no book-level signal}
+
+Over the 289 held-out documents, HierExt scores 10.13 ROUGE-2, random selection 7.75 and the oracle 27.57. The fraction of the random-to-oracle gap that HierExt recovers is therefore $(10.13 - 7.75)/(27.57 - 7.75) = 12.0\%$. A system that recovers an eighth of the attainable gap is not selecting the book; it is selecting sentences.
+
+The per-document correlation says the same thing more directly. HierExt's document-level scores correlate with random selection at $\rho = 0.85$ and with the oracle at $\rho = 0.47$. It orders books almost exactly as random selection does: the scorer is sensitive to document length and to how summary-like the book's sentences are, not to how much of the plot it captured.
+
+\subsection{The failure scales with compression}
+
+Table~\ref{tab:compression} breaks the held-out set by compression ratio. HierExt goes from 5.65 ROUGE-2 in the most compressed quartile to 17.84 in the least compressed one, a factor of three. The oracle moves only from 25.51 to 29.12. Random selection moves from 3.30 to 16.81 --- and in the least compressed quartile random selection is within one point of HierExt. The gap to the oracle is 19.9 points in the first quartile and 11.3 in the last: the harder the compression, the larger the part of the gap that no system closes.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Held-out documents by compression ratio (reference words / source words). Q1 is the most compressed quartile (0.005--0.029), Q4 the least (0.203--0.870). ROUGE-2 F (lemma).}
+\label{tab:compression}
+\begin{tabular}{lrrrr}
+\toprule
+System & Q1 & Q2 & Q3 & Q4 \\
+\midrule
+Extractive oracle & 25.51 & 26.79 & 28.88 & 29.12 \\
+HierExt & 5.65 & 7.29 & 9.81 & 17.84 \\
+Random & 3.30 & 4.30 & 6.66 & 16.81 \\
+Lead & 3.33 & 4.33 & 7.15 & 16.78 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Characters and the finale}
+
+Reference names are missed unevenly. For names of frequency rank 1--3 in the source, HierExt misses 3.7\% of the reference's mentions (the oracle misses 12.6\%, because it optimises overlap, not people). For names of rank 11--30 it misses 31.0\%, and for names below rank 30 it misses 54.3\%. The periphery of the character set --- exactly the characters a reader needs to follow a subplot --- is where selection fails, and the failure grows with length: 2.0\% on texts under 10k words, 37.9\% on books over 100k words.
+
+The ending is under-selected. In the most compressed quartile, HierExt puts 5.0\% of its selected sentences in the final 10\% of the book, while the references put 12.2\% there. In the least compressed quartile the numbers are 12.1\% and 14.9\%. The system has no representation of a finale; it has a sentence scorer that happens to prefer vivid middle-of-the-book prose.
+
+\subsection{What the abstractive baselines do}
+
+The two fine-tuned generators fail differently, and their failure is informative. mLongT5-base, trained on the same pairs, reaches 4.89 ROUGE-2 and 83.63 BERTScore with 1,011 words on average. It truncates 68.9\% of books at its input limit, so for most documents it never sees the end; it introduces names that do not occur in the source in 21.4\% of cases, and its resolution leakage (whether the summary mentions how the story ends) is 45.5\%, against 61.1\% for the oracle. ruT5-base with a hierarchical chunk-and-merge decoder is worse on every measure: 3.85 ROUGE-2, 82.1\% of chunks skipped because the merge stage dropped them, and 58.9\% of summaries contain a name absent from the source. A generator that compresses chunk by chunk has no place to keep the book; the chunk summaries are locally fluent and globally arbitrary.
+
+This is why our intervention targets selection rather than generation. A generator would have to be trained to decide what matters for the whole book, which is a harder and more expensive change than making the selector ask the right question.
+
+\subsection{Why: the scorer answers the wrong question}
+
+HierExt is trained to predict whether a source sentence was selected by the oracle for its document. That label is a local property of the sentence and its 512-sentence window, so the model learns ``does this sentence look like a summary sentence here'', not ``does this book need this sentence''. Three measurements make the gap concrete. First, selected sentences have a linguistic profile closer to the source than to the reference: 75.4\% of them are in the past tense against 56.2\% in the reference, and 16.8\% are in the first or second person against 5.8\%. The model prefers narration to summary. Second, dialogue is under-represented: 20.4\% of reference sentences contain dialogue markers, against 8.5\% of selected ones, because dialogue sentences are locally atypical. Third, 30.3\% of the reference is unreachable by any selection, so no improvement in scoring can close the remaining gap.
+
+\section{Method: what we changed}
+
+We keep the baseline's architecture and training data, and change two things: the objective and the selection rule.
+
+\paragraph{Ranking objective.}
+Instead of a pointwise binary cross-entropy on ``selected / not selected'', we train with a pairwise margin loss over hard negatives. For each positive sentence in a document we sample negatives from the same document with high pointwise scores (the current model's top candidates), and we require the positive to score above them by a margin. This trains the ordering of sentences within a book rather than their independent probabilities, which is what the selection rule consumes. The model, features, window and optimiser are unchanged; the loss weight is 1.0 and the number of pairs per positive is fixed.
+
+\paragraph{Selection without trigram blocking.}
+The baseline's greedy selector refuses a candidate if it shares a lemma trigram with an already selected sentence. That rule assumes redundancy is a defect. In this corpus it is not: 34.3\% of reference sentences share a lemma trigram with an earlier sentence of the same reference, and 95.5\% of documents contain at least one such pair. The rule therefore deletes exactly the material the reference keeps. We replace it with a budget-respecting selection (a maximal-marginal-relevance style pass with the redundancy weight set to zero after tuning on validation) that fills the budget without the trigram constraint.
+
+\paragraph{What we did not change.}
+Budget (900 words, fixed), sentence segmentation, the candidate set (all source sentences), and the tuning budget: every knob of the baseline was tuned on validation before the comparison, and the two changes were tuned on validation with the same grid sizes.
+
+\paragraph{What we did not test.}
+We approximate book-level structure with static features (character centrality, share of chapters in which a character appears, a local-character flag and a normalised chapter index) rather than with a full event graph. Predicate--participant chains \citep{chambers2008unsupervised} would represent who does what to whom across chapters, and the entity grid \citep{barzilay2008modeling} would represent entity continuity; both remain unimplemented, because the static proxy already fixed the chronology defect and the metric did not move. The natural next step is to train the scorer with an explicit event-chain objective rather than to add features post hoc.
+
+\section{Experiments}
+\label{sec:exp}
+
+\paragraph{Setup.}
+All numbers are on the v6 release. Tuning uses validation only; test is touched once per configuration. Significance is a paired bootstrap over documents (1,000 resamples) on the difference in per-document ROUGE-2, and we report the delta, the $p$-value and the 95\% interval. Seeds: 7, 13, 42, 99 and 2024 for both systems, trained with identical hyperparameters and identical data.
+
+\paragraph{Contamination.}
+Splits are grouped by work and duplicates stay with their group, so no book contributes both training and test sentences. The corpus contains many classics, which a large pretrained model could have memorised; this is one reason we do not compare against LLMs in the tables. The abstractive baselines are fine-tuned on the corpus rather than pretrained on books, which makes memorisation a smaller confound for them.
+
+\paragraph{Main result.}
+Table~\ref{tab:main} gives the matched comparison. The variant is higher on four of five test seeds (9.10, 9.19, 9.21, 9.26, 9.17 against 9.20, 8.98, 8.99, 9.20, 9.04) and on all five validation seeds. The test difference is $+0.10$ at $p = 0.034$; the validation difference is $+0.18$ at $p = 0.094$, which is consistent in direction but not individually significant. Output length is matched (891 against 887 words), so the gain is not a length artifact.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Matched-seed comparison (five seeds per system, identical hyperparameters and data). ROUGE-2 F (lemma), mean $\pm$ SD across seeds; $p$ from a paired bootstrap over documents.}
+\label{tab:main}
+\begin{tabular}{lrrrr}
+\toprule
+Split & HierExt & + rank, no block & $\Delta$ & $p$ \\
+\midrule
+Test & 9.08 $\pm$ 0.11 & 9.19 $\pm$ 0.06 & $+0.10$ & 0.034 \\
+Validation & 11.11 $\pm$ 0.13 & 11.29 $\pm$ 0.08 & $+0.18$ & 0.094 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Ablations.}
+Neither change is significant alone. Removing trigram blocking alone gives 9.12 on test ($p = 0.314$); the ranking objective alone gives 11.18 on validation (against 11.11 for the baseline) and does not reach significance on test; an ensemble of three ranking models with no blocking gives 9.13 ($p = 0.358$). The combination is the only configuration that is significant, and we report the ablation rows next to it so that the claim is falsifiable: the effect belongs to the pair, not to either component.
+
+\paragraph{Cost.}
+Training takes 13 s per epoch instead of 8 s (pairwise sampling), and inference 25 s on the test split instead of 75 s, because selection without trigram blocking is cheaper than selection with it. Both are measured on the same machine.
+
+\paragraph{What did not work.}
+Table~\ref{tab:rejected} lists the interventions we rejected, with their numbers. Each was tuned on validation and none was carried to test after failing there, except the coverage intervention, which had already been run on test before the decision rule was fixed and is reported as a trade-off rather than a win.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Rejected interventions. All numbers are on validation unless stated; the baseline is 11.11 (five seeds).}
+\label{tab:rejected}
+\begin{tabular}{p{3.3cm}p{3.4cm}}
+\toprule
+Intervention & Result and verdict \\
+\midrule
+Character-coverage bonus in selection & Validation 11.06 ($-$0.05); on test 8.93, $p = 0.001$ down \\
+Book-level features in the scorer & 11.17; $\Delta$R-2 $-$0.015 ($p = 0.772$); chronology fixed \\
+Post-hoc finale quota & 10.43 at a 20\% quota; monotone loss \\
+Soft labels by n-gram contribution & 10.78; rejected \\
+Semantic labels (e5 similarity) & 9.62--9.70; better BCE, worse ROUGE \\
+Extract-then-rewrite (ruT5) & 10.35 / 10.08; novel 4-gram 37--43\% \\
+Oracle-length budget & 10.68; rejected \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pattern across Table~\ref{tab:rejected} is consistent: interventions that move the \emph{content} of the summary (coverage, finale, rewriting) lower ROUGE, and interventions that move the \emph{ordering and redundancy} of extracted sentences raise it. The one intervention that fixed a structural defect without changing the metric (book-level features) is the clearest evidence that the metric and the task measure different things: the finale share in the most compressed quartile rose from 5.0\% to 11.1\%, close to the reference's 12.2\%, and ROUGE-2 did not move ($-0.015$, $p = 0.772$).
+
+\section{Error analysis after the intervention}
+\label{sec:after}
+
+Figure~\ref{fig:positions} shows where the selected sentences come from. The mean relative position is 0.465 for the baseline, 0.468 for the variant and 0.473 for the reference; the share taken from the final 10\% of the book is 15.1\%, 16.2\% and 12.7\%. The variant does not fix the finale; if anything it overshoots, because the removed de-duplication rule returns late repetitions that the reference also contains.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig1_positions_test.png}
+\caption{Relative position of selected sentences in the source (test split, seed 42), compared with the position of reference sentences aligned to the source. The gain does not come from chronology.}
+\label{fig:positions}
+\end{figure}
+
+Figure~\ref{fig:names} shows character coverage by name rank. The miss rates are 8.8/15.7/33.5/59.1\% for the baseline and 8.5/16.4/34.0/60.1\% for the variant across ranks 1--3, 4--10, 11--30 and above 30. The two systems are indistinguishable: the gain is not a character effect either.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_name_miss_test.png}
+\caption{Share of reference names missed, by the frequency rank of the name in the source (test split, seed 42).}
+\label{fig:names}
+\end{figure}
+
+Figure~\ref{fig:compression} locates the gain. ROUGE-2 by compression quartile is 12.6/8.3/7.7/5.8 for the baseline and 13.2/8.0/7.8/5.9 for the variant, with the oracle at 29.1/28.9/26.8/25.5 (quartiles ordered from least to most compressed). The improvement is concentrated in the least compressed quartile ($+0.57$) and in the most compressed one ($+0.11$); in the middle it is flat or slightly negative. The gap to the oracle is 16--20 points in every quartile.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_compression_test.png}
+\caption{ROUGE-2 F by compression quartile, baseline, variant and extractive oracle (test split, seed 42). Q1 is the least compressed quartile, Q4 the most compressed.}
+\label{fig:compression}
+\end{figure}
+
+Together the three figures say that the mechanism of the gain is neither structure nor characters. It is the recovery of redundancy that the reference contains, together with a better ordering of the sentences that are selected. This is exactly the claim in \S\ref{sec:exp}, and it is worth stating explicitly, because the alternative reading --- that the ``structural'' component bought the gain --- is not supported by the data.
+
+\section{Limitations and threats to validity}
+
+\paragraph{Size.}
+The test split has 135 documents, and several slices have fewer than ten. Slice results are descriptive, and the significance claim rests on the document-level bootstrap over the full split.
+
+\paragraph{Metric.}
+ROUGE-2 against a single human synopsis favours systems that copy the reference's wording; BERTScore and character coverage are reported as secondary measures and do not move with the accepted component. The extractive oracle is measured with the same metric, which makes the ceiling generous to extractive systems.
+
+\paragraph{Language and source.}
+One language, one source of synopses (Briefly.ru), one family of genres. The synopses are written for readers rather than by professional summarisers, and the reference audit is automated, not human.
+
+\paragraph{No LLM baselines.}
+Large language models are not in the tables: their published numbers are computed on different datasets with different metrics, and a fair comparison would need re-running them on v6 with matched budgets. The paper therefore claims a comparison among extractive systems and two fine-tuned abstractive baselines, not a state of the art.
+
+\paragraph{The effect is small.}
+$+0.10$ ROUGE-2 with overlapping intervals and one regressing seed out of five is a small effect. We report it as such. Its value is that it is reproducible under matched seeds and budget, and that its mechanism is measured rather than assumed.
+
+\paragraph{Human evaluation.}
+A blinded human check on 30 documents (stratified by length, four criteria, preference) is prepared but its scores are not yet included; the paper's claims do not depend on them.
+
+\section{Related work}
+
+\paragraph{Russian resources.}
+Russian summarization resources are mostly news: Gazeta, MLSUM-ru and XL-Sum-ru supply tens of thousands of short pairs. The only Russian literary dataset is RuBookSum \citep{grigoriev2025}, 634 books with user-written synopses averaging 700 words; it reports no check that the synopses are supported by the sources, and a third of its books are classics, which makes contamination a live concern. Our corpus differs in scale (1,389 works), in the grouped-split design, and in the reference audit of \S\ref{sec:protocol}.
+
+\paragraph{Book-length summarization.}
+BookSum \citep{kryscinski2022booksum}, BooookScore \citep{chang2024booook}, SCROLLS \citep{aharoni2022scrolls} and the long-document line of work (Longformer, BigBird, LongT5, mLongT5 \citep{guo2022longt5,uthus2023mlongt5}) establish that long inputs need either efficient attention or hierarchical processing. Hierarchical chunk-and-merge is the standard answer \citep{cohan2018discourse,zhang2020pegasus}, and each stage can drop an event that no later stage recovers. Our baseline is hierarchical in scoring but not in generation, which is why it sees everything and still misses the book.
+
+\paragraph{Extractive selection.}
+SummaRuNNer \citep{nallapati2017summarunner} and the pretrained-encoder line \citep{liu2019text} frame extraction as sentence classification; graph-based methods \citep{mihalcea2004textrank} rank sentences by centrality. Our finding is that a strong classifier of this family is close to random at the document level, and that the fix is in the objective (pairwise ranking) and the selection rule, not in the encoder.
+
+\paragraph{Structure and narrative.}
+The entity grid \citep{barzilay2008modeling}, narrative event chains \citep{chambers2008unsupervised} and character-network analysis \citep{labatut2019extraction} all model exactly what our baseline lacks: which entities recur, in what order, and who does what. Coherence detectors for narrative \citep{goyal2022snac,chang2024booook} show that extractive summaries are especially exposed, because they copy pronouns whose antecedents were not selected.
+
+\paragraph{Evaluation.}
+Faithfulness evaluation \citep{kryscinski2020evaluating,durmus2020feqa,laban2022summac} and human protocols for long summaries \citep{krishna2023longeval} have shown that lexical overlap and human judgement diverge. Our negative results (semantic labels improve the objective and lower ROUGE; book-level features fix chronology and do not move ROUGE) are a concrete instance of that divergence on Russian fiction.
+
+\section{Conclusion}
+
+A strong extractive baseline on Russian book-length fiction sees every sentence, is stable across seeds, and covers central characters better than the references do, yet recovers only an eighth of the attainable gap and ranks books like random selection. The failure is not capacity but question-asking: the scorer evaluates sentences locally, and the selection rule deletes redundancy that the references keep. Fixing both --- a pairwise ranking objective and the removal of trigram de-duplication --- yields a small, reproducible, statistically significant gain on the test split, while the structural interventions we expected to matter (book-level features, finale quotas, semantic labels, rewriting) either fix a defect the metric cannot see or move away from the wording the metric rewards. We release the corpus, the protocol, the slice tables and the figures, and we report the negative results alongside the positive one.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+
+\bibitem[Aharoni et al.(2022)]{aharoni2022scrolls}
+Roee Aharoni, Ramakanth Pasunuru, Mohit Bansal, et al. 2022.
+\newblock SCROLLS: Standardized CompaRison Over Long Language Sequences.
+\newblock In \emph{Proceedings of NAACL}.
+
+\bibitem[Barzilay and Lapata(2008)]{barzilay2008modeling}
+Regina Barzilay and Mirella Lapata. 2008.
+\newblock Modeling local coherence: An entity-based approach.
+\newblock \emph{Computational Linguistics}, 34(1):1--34.
+
+\bibitem[Chambers and Jurafsky(2008)]{chambers2008unsupervised}
+Nathanael Chambers and Dan Jurafsky. 2008.
+\newblock Unsupervised learning of narrative event chains.
+\newblock In \emph{Proceedings of ACL}.
+
+\bibitem[Chang et al.(2024)]{chang2024booook}
+Yapei Chang, Kyle Lo, Tanya Goyal, et al. 2024.
+\newblock BooookScore: A systematic exploration of book-length summarization in the era of LLMs.
+\newblock In \emph{Proceedings of ICLR}.
+
+\bibitem[Cohan et al.(2018)]{cohan2018discourse}
+Arman Cohan, Franck Dernoncourt, Doo Soon Kim, Trung Bui, Seunghyun Kim, Walter Chang, and Nazli Goharian. 2018.
+\newblock A discourse-aware attention model for abstractive summarization of long documents.
+\newblock In \emph{Proceedings of NAACL}.
+
+\bibitem[Durmus et al.(2020)]{durmus2020feqa}
+Esin Durmus, He He, and Mona Diab. 2020.
+\newblock FEQA: A question answering evaluation framework for faithfulness assessment in abstractive summarization.
+\newblock In \emph{Proceedings of ACL}.
+
+\bibitem[Goyal et al.(2022)]{goyal2022snac}
+Tanya Goyal, Junyi Jessy Li, and Greg Durrett. 2022.
+\newblock SNaC: Coherence error detection for narrative summarization.
+\newblock In \emph{Proceedings of EMNLP}, pages 444--463.
+
+\bibitem[Grigoriev et al.(2025)]{grigoriev2025}
+Dmitry A. Grigoriev, Dmitry V. Khudiakov, and Dmitry I. Chernyshev. 2025.
+\newblock RuBookSum: Dataset for Russian literature abstractive summarization.
+\newblock \emph{Supercomputing Frontiers and Innovations}, 12(3):76--89.
+
+\bibitem[Guo et al.(2022)]{guo2022longt5}
+Mandy Guo, Joshua Ainslie, David Uthus, et al. 2022.
+\newblock LongT5: Efficient text-to-text transformer for long sequences.
+\newblock In \emph{Findings of NAACL}, pages 724--736.
+
+\bibitem[Krishna et al.(2023)]{krishna2023longeval}
+Kalpesh Krishna, Erin Bransom, Bailey Kuehl, et al. 2023.
+\newblock LongEval: Guidelines for human evaluation of faithfulness in long-form summarization.
+\newblock In \emph{Proceedings of EACL}, pages 1650--1669.
+
+\bibitem[Kryscinski et al.(2020)]{kryscinski2020evaluating}
+Wojciech Kryscinski, Bryan McCann, Caiming Xiong, and Richard Socher. 2020.
+\newblock Evaluating the factual consistency of abstractive text summarization.
+\newblock In \emph{Proceedings of EMNLP}.
+
+\bibitem[Kryscinski et al.(2022)]{kryscinski2022booksum}
+Wojciech Kryscinski, Nazneen Rajani, Divyansh Agarwal, Caiming Xiong, and Dragomir Radev. 2022.
+\newblock BOOKSUM: A collection of datasets for long-form narrative summarization.
+\newblock In \emph{Findings of EMNLP}, pages 6536--6558.
+
+\bibitem[Laban et al.(2022)]{laban2022summac}
+Philippe Laban, Tobias Schnabel, Paul N. Bennett, and Marti A. Hearst. 2022.
+\newblock SummaC: Re-visiting NLI-based models for inconsistency detection in summarization.
+\newblock \emph{Transactions of the ACL}, 10:163--177.
+
+\bibitem[Labatut and Bost(2019)]{labatut2019extraction}
+Vincent Labatut and Xavier Bost. 2019.
+\newblock Extraction and analysis of fictional character networks: A survey.
+\newblock \emph{ACM Computing Surveys}, 52(5):1--40.
+
+\bibitem[Lin(2004)]{lin2004}
+Chin-Yew Lin. 2004.
+\newblock ROUGE: A package for automatic evaluation of summaries.
+\newblock In \emph{Text Summarization Branches Out}, pages 74--81.
+
+\bibitem[Liu and Lapata(2019)]{liu2019text}
+Yang Liu and Mirella Lapata. 2019.
+\newblock Text summarization with pretrained encoders.
+\newblock In \emph{Proceedings of EMNLP}.
+
+\bibitem[Mihalcea and Tarau(2004)]{mihalcea2004textrank}
+Rada Mihalcea and Paul Tarau. 2004.
+\newblock TextRank: Bringing order into texts.
+\newblock In \emph{Proceedings of EMNLP}.
+
+\bibitem[Nallapati et al.(2017)]{nallapati2017summarunner}
+Ramesh Nallapati, Feifei Zhai, and Bowen Zhou. 2017.
+\newblock SummaRuNNer: A recurrent neural network based sequence model for extractive summarization of documents.
+\newblock In \emph{Proceedings of AAAI}.
+
+\bibitem[Uthus et al.(2023)]{uthus2023mlongt5}
+David Uthus, Santiago Ontañón, Joshua Ainslie, et al. 2023.
+\newblock mLongT5: A multilingual and efficient text-to-text transformer for longer sequences.
+\newblock In \emph{Findings of EMNLP}, pages 9380--9386.
+
+\bibitem[Zhang et al.(2020)]{zhang2020pegasus}
+Jingqing Zhang, Yao Zhao, Mohammad Saleh, and Peter J. Liu. 2020.
+\newblock PEGASUS: Pre-training with extracted gap-sentences for abstractive summarization.
+\newblock In \emph{Proceedings of ICML}.
+
+\end{thebibliography}
+
+\end{document}

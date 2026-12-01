@@ -1,0 +1,1244 @@
+{
+  "aggregate": {
+    "n_docs": 154,
+    "sent_oracle": 28.781306890503302,
+    "clause_oracle": 30.10665783566545,
+    "clauses_per_doc": 3704.512987012987,
+    "avg_clause_words": 6.430324598739763,
+    "wall_seconds": 241.5
+  },
+  "docs": [
+    {
+      "id": "2a238914d0d33bc0c9a9",
+      "n_sent": 275,
+      "n_clauses": 385,
+      "sent_oracle": 12.274368231046932,
+      "clause_oracle": 15.47619047619048,
+      "avg_clause_words": 6.067532467532468
+    },
+    {
+      "id": "e1f1ec8e5f24623d9fa5",
+      "n_sent": 4533,
+      "n_clauses": 5484,
+      "sent_oracle": 30.0768386388584,
+      "clause_oracle": 32.295862321493956,
+      "avg_clause_words": 6.180160466812546
+    },
+    {
+      "id": "572fdfe24fa1aca3f931",
+      "n_sent": 297,
+      "n_clauses": 377,
+      "sent_oracle": 37.96498905908096,
+      "clause_oracle": 38.340807174887885,
+      "avg_clause_words": 6.384615384615385
+    },
+    {
+      "id": "170ac0e95efbe9da2e22",
+      "n_sent": 318,
+      "n_clauses": 878,
+      "sent_oracle": 30.68783068783069,
+      "clause_oracle": 37.93696275071633,
+      "avg_clause_words": 6.8917995444191344
+    },
+    {
+      "id": "5fc91facf4446dde4c08",
+      "n_sent": 6684,
+      "n_clauses": 10893,
+      "sent_oracle": 55.580524344569284,
+      "clause_oracle": 47.51102709514809,
+      "avg_clause_words": 6.580923528871753
+    },
+    {
+      "id": "b4aa18396ddac319f904",
+      "n_sent": 2479,
+      "n_clauses": 3722,
+      "sent_oracle": 32.58741258741259,
+      "clause_oracle": 34.59074733096086,
+      "avg_clause_words": 6.473132724341752
+    },
+    {
+      "id": "77f4796ca3b851da5cfc",
+      "n_sent": 11337,
+      "n_clauses": 23658,
+      "sent_oracle": 19.476208041313168,
+      "clause_oracle": 28.392330383480825,
+      "avg_clause_words": 6.74152506551695
+    },
+    {
+      "id": "eab8cc207c6375a0cf82",
+      "n_sent": 6163,
+      "n_clauses": 10182,
+      "sent_oracle": 55.081621906266456,
+      "clause_oracle": 50.67829457364341,
+      "avg_clause_words": 6.3573954036535065
+    },
+    {
+      "id": "43b8d8b8ca98763d4f11",
+      "n_sent": 3706,
+      "n_clauses": 2482,
+      "sent_oracle": 36.13493424814179,
+      "clause_oracle": 32.17768147345612,
+      "avg_clause_words": 5.954069298952458
+    },
+    {
+      "id": "8922d5e33c1a7d3bc5ec",
+      "n_sent": 257,
+      "n_clauses": 299,
+      "sent_oracle": 24.203821656050955,
+      "clause_oracle": 22.685185185185183,
+      "avg_clause_words": 6.270903010033445
+    },
+    {
+      "id": "fa8dcff794dc9e33fc68",
+      "n_sent": 1112,
+      "n_clauses": 893,
+      "sent_oracle": 22.653721682847895,
+      "clause_oracle": 22.164614387556707,
+      "avg_clause_words": 6.2989921612541995
+    },
+    {
+      "id": "c41ce68ad4d2da8835ae",
+      "n_sent": 369,
+      "n_clauses": 389,
+      "sent_oracle": 30.59125964010283,
+      "clause_oracle": 28.8135593220339,
+      "avg_clause_words": 6.4858611825192805
+    },
+    {
+      "id": "696488f8c569245aaab4",
+      "n_sent": 368,
+      "n_clauses": 451,
+      "sent_oracle": 19.81981981981982,
+      "clause_oracle": 20.816864295125164,
+      "avg_clause_words": 6.4368070953436805
+    },
+    {
+      "id": "c68b3d7c6f0e8f517f25",
+      "n_sent": 258,
+      "n_clauses": 295,
+      "sent_oracle": 29.577464788732392,
+      "clause_oracle": 32.295719844357976,
+      "avg_clause_words": 6.149152542372882
+    },
+    {
+      "id": "244c4415125db9b544c8",
+      "n_sent": 315,
+      "n_clauses": 271,
+      "sent_oracle": 29.31596091205212,
+      "clause_oracle": 27.257799671592775,
+      "avg_clause_words": 5.955719557195572
+    },
+    {
+      "id": "11d1b11c77a119c6a6b8",
+      "n_sent": 392,
+      "n_clauses": 402,
+      "sent_oracle": 25.840707964601773,
+      "clause_oracle": 24.143556280587276,
+      "avg_clause_words": 5.940298507462686
+    },
+    {
+      "id": "071e2016cae91a5ed9c1",
+      "n_sent": 3731,
+      "n_clauses": 3863,
+      "sent_oracle": 24.933687002652523,
+      "clause_oracle": 25.062656641604008,
+      "avg_clause_words": 6.390370178617655
+    },
+    {
+      "id": "4abc6e0ab590f98de95e",
+      "n_sent": 475,
+      "n_clauses": 436,
+      "sent_oracle": 22.61753494282084,
+      "clause_oracle": 20.3125,
+      "avg_clause_words": 6.422018348623853
+    },
+    {
+      "id": "472671d9918b914f07dd",
+      "n_sent": 58,
+      "n_clauses": 149,
+      "sent_oracle": 18.6046511627907,
+      "clause_oracle": 20.26666666666667,
+      "avg_clause_words": 6.25503355704698
+    },
+    {
+      "id": "a06071e1678fc655aa48",
+      "n_sent": 165,
+      "n_clauses": 306,
+      "sent_oracle": 43.15196998123828,
+      "clause_oracle": 45.89473684210527,
+      "avg_clause_words": 6.362745098039215
+    },
+    {
+      "id": "d0bcaa1ce236637cc8aa",
+      "n_sent": 231,
+      "n_clauses": 272,
+      "sent_oracle": 23.79746835443038,
+      "clause_oracle": 25.8751902587519,
+      "avg_clause_words": 6.106617647058823
+    },
+    {
+      "id": "400e498405e7fb71926d",
+      "n_sent": 221,
+      "n_clauses": 322,
+      "sent_oracle": 42.259887005649716,
+      "clause_oracle": 41.57955865272938,
+      "avg_clause_words": 6.403726708074534
+    },
+    {
+      "id": "255eaf11dfedfb2a56c9",
+      "n_sent": 33,
+      "n_clauses": 58,
+      "sent_oracle": 34.193548387096776,
+      "clause_oracle": 36.2369337979094,
+      "avg_clause_words": 6.275862068965517
+    },
+    {
+      "id": "70cbc806f75fad4a7c3c",
+      "n_sent": 4002,
+      "n_clauses": 5384,
+      "sent_oracle": 28.108672936259143,
+      "clause_oracle": 29.10025706940874,
+      "avg_clause_words": 6.518759286775632
+    },
+    {
+      "id": "affa0b7ba04fc7bd0c66",
+      "n_sent": 5476,
+      "n_clauses": 7849,
+      "sent_oracle": 25.749559082892414,
+      "clause_oracle": 32.0945945945946,
+      "avg_clause_words": 7.108294050197477
+    },
+    {
+      "id": "029f4a3193492af6ec5d",
+      "n_sent": 214,
+      "n_clauses": 470,
+      "sent_oracle": 57.925072046109506,
+      "clause_oracle": 59.64052287581699,
+      "avg_clause_words": 6.768085106382979
+    },
+    {
+      "id": "58ac5be5d1f0b5562fb7",
+      "n_sent": 2688,
+      "n_clauses": 1484,
+      "sent_oracle": 25.859564164648912,
+      "clause_oracle": 26.03607996099464,
+      "avg_clause_words": 5.672506738544475
+    },
+    {
+      "id": "a5917dea73f08665975c",
+      "n_sent": 2516,
+      "n_clauses": 3552,
+      "sent_oracle": 36.08312342569269,
+      "clause_oracle": 41.570751523358155,
+      "avg_clause_words": 6.377252252252252
+    },
+    {
+      "id": "7bb7803f5ea4ffe44eed",
+      "n_sent": 1905,
+      "n_clauses": 1066,
+      "sent_oracle": 33.096590909090914,
+      "clause_oracle": 25.205479452054796,
+      "avg_clause_words": 5.685741088180112
+    },
+    {
+      "id": "02eb0a1285a01a65f247",
+      "n_sent": 161,
+      "n_clauses": 259,
+      "sent_oracle": 21.018062397372738,
+      "clause_oracle": 19.410745233968804,
+      "avg_clause_words": 6.772200772200772
+    },
+    {
+      "id": "7be4cf8793315889f0dc",
+      "n_sent": 83,
+      "n_clauses": 78,
+      "sent_oracle": 19.314641744548286,
+      "clause_oracle": 15.333333333333332,
+      "avg_clause_words": 5.67948717948718
+    },
+    {
+      "id": "9e0f9ab1acdc968816e8",
+      "n_sent": 47,
+      "n_clauses": 35,
+      "sent_oracle": 32.5068870523416,
+      "clause_oracle": 26.96629213483146,
+      "avg_clause_words": 7.2
+    },
+    {
+      "id": "f42f77255dca92b07a1d",
+      "n_sent": 313,
+      "n_clauses": 959,
+      "sent_oracle": 65.66552901023891,
+      "clause_oracle": 65.89762076423936,
+      "avg_clause_words": 6.905109489051095
+    },
+    {
+      "id": "4f57a6760275ceb5cb79",
+      "n_sent": 5992,
+      "n_clauses": 10745,
+      "sent_oracle": 21.009345794392523,
+      "clause_oracle": 27.854736053912386,
+      "avg_clause_words": 6.532154490460679
+    },
+    {
+      "id": "802ab758c6dbe7a960a6",
+      "n_sent": 16079,
+      "n_clauses": 23061,
+      "sent_oracle": 23.650755576876946,
+      "clause_oracle": 29.668746999519925,
+      "avg_clause_words": 6.324573956029661
+    },
+    {
+      "id": "7c6672f20e4a50c593b8",
+      "n_sent": 801,
+      "n_clauses": 1476,
+      "sent_oracle": 15.895953757225435,
+      "clause_oracle": 22.78481012658228,
+      "avg_clause_words": 6.323848238482385
+    },
+    {
+      "id": "cab86714448926a0887f",
+      "n_sent": 1779,
+      "n_clauses": 2693,
+      "sent_oracle": 20.957095709570954,
+      "clause_oracle": 27.160493827160494,
+      "avg_clause_words": 6.124396583735611
+    },
+    {
+      "id": "979dc5b58005be7877c6",
+      "n_sent": 1617,
+      "n_clauses": 2481,
+      "sent_oracle": 16.600476568705318,
+      "clause_oracle": 22.116630669546435,
+      "avg_clause_words": 6.686416767432487
+    },
+    {
+      "id": "8d4512c3838f6f39564c",
+      "n_sent": 3579,
+      "n_clauses": 4366,
+      "sent_oracle": 20.952380952380953,
+      "clause_oracle": 25.520361990950224,
+      "avg_clause_words": 6.4120476408612
+    },
+    {
+      "id": "f1b161127a395c5a9f64",
+      "n_sent": 633,
+      "n_clauses": 861,
+      "sent_oracle": 21.934501142421933,
+      "clause_oracle": 26.643295354951796,
+      "avg_clause_words": 6.390243902439025
+    },
+    {
+      "id": "5cb7cc696a355b1c7ea1",
+      "n_sent": 691,
+      "n_clauses": 958,
+      "sent_oracle": 23.178807947019866,
+      "clause_oracle": 27.424749163879596,
+      "avg_clause_words": 6.3736951983298535
+    },
+    {
+      "id": "e0226074d9385edfd599",
+      "n_sent": 541,
+      "n_clauses": 616,
+      "sent_oracle": 17.99163179916318,
+      "clause_oracle": 22.026431718061676,
+      "avg_clause_words": 6.556818181818182
+    },
+    {
+      "id": "a8a53d7a422833b76dcd",
+      "n_sent": 739,
+      "n_clauses": 916,
+      "sent_oracle": 20.311070448307408,
+      "clause_oracle": 23.853211009174313,
+      "avg_clause_words": 6.479257641921397
+    },
+    {
+      "id": "4fe7addafc347e760551",
+      "n_sent": 1133,
+      "n_clauses": 1998,
+      "sent_oracle": 29.856115107913674,
+      "clause_oracle": 30.500844119302194,
+      "avg_clause_words": 6.134134134134134
+    },
+    {
+      "id": "499061038399595df586",
+      "n_sent": 3665,
+      "n_clauses": 5308,
+      "sent_oracle": 24.27466150870406,
+      "clause_oracle": 26.923076923076927,
+      "avg_clause_words": 6.42991710625471
+    },
+    {
+      "id": "d6e11b333f000cfbfc5f",
+      "n_sent": 693,
+      "n_clauses": 1149,
+      "sent_oracle": 22.311468094600624,
+      "clause_oracle": 24.197983501374885,
+      "avg_clause_words": 6.253263707571802
+    },
+    {
+      "id": "ca21dbc1ed90f5a5693a",
+      "n_sent": 9781,
+      "n_clauses": 14799,
+      "sent_oracle": 20.894454382826474,
+      "clause_oracle": 27.601001072577763,
+      "avg_clause_words": 6.250895330765593
+    },
+    {
+      "id": "06e36e7202a46ed0db74",
+      "n_sent": 1982,
+      "n_clauses": 4313,
+      "sent_oracle": 20.050377833753153,
+      "clause_oracle": 28.437986507524656,
+      "avg_clause_words": 6.751680964525852
+    },
+    {
+      "id": "67392638391c99a0ae05",
+      "n_sent": 4758,
+      "n_clauses": 1703,
+      "sent_oracle": 27.95031055900621,
+      "clause_oracle": 27.473426001635325,
+      "avg_clause_words": 5.584850264239577
+    },
+    {
+      "id": "91736a2b6db3091ae599",
+      "n_sent": 7807,
+      "n_clauses": 9514,
+      "sent_oracle": 26.563430613460394,
+      "clause_oracle": 28.861061419200958,
+      "avg_clause_words": 5.581984443977297
+    },
+    {
+      "id": "9bcc1171450cc237e9f5",
+      "n_sent": 8828,
+      "n_clauses": 12173,
+      "sent_oracle": 35.75461046292811,
+      "clause_oracle": 40.21084337349398,
+      "avg_clause_words": 6.398997781976505
+    },
+    {
+      "id": "a5613b34c77cad199b5c",
+      "n_sent": 3545,
+      "n_clauses": 4426,
+      "sent_oracle": 19.415059116365903,
+      "clause_oracle": 22.89002557544757,
+      "avg_clause_words": 6.020560325350203
+    },
+    {
+      "id": "4a77a8014794dacfa01f",
+      "n_sent": 449,
+      "n_clauses": 635,
+      "sent_oracle": 20.55137844611529,
+      "clause_oracle": 23.791821561338292,
+      "avg_clause_words": 6.069291338582677
+    },
+    {
+      "id": "30c5637dbf04a4790734",
+      "n_sent": 140,
+      "n_clauses": 238,
+      "sent_oracle": 26.860254083484573,
+      "clause_oracle": 28.545941123996432,
+      "avg_clause_words": 6.894957983193278
+    },
+    {
+      "id": "3029f888f1cc4203ad97",
+      "n_sent": 1161,
+      "n_clauses": 3043,
+      "sent_oracle": 26.343636869952665,
+      "clause_oracle": 33.9930151338766,
+      "avg_clause_words": 7.028590207032534
+    },
+    {
+      "id": "04053b0e6b0eba1e647e",
+      "n_sent": 8066,
+      "n_clauses": 10845,
+      "sent_oracle": 26.319018404907972,
+      "clause_oracle": 30.211851396991097,
+      "avg_clause_words": 6.021023513139696
+    },
+    {
+      "id": "3862d4acb3917e6f98c4",
+      "n_sent": 4079,
+      "n_clauses": 5716,
+      "sent_oracle": 22.9082774049217,
+      "clause_oracle": 27.823100042936883,
+      "avg_clause_words": 5.688068579426172
+    },
+    {
+      "id": "1ebedd05783d2b582a8c",
+      "n_sent": 1449,
+      "n_clauses": 1753,
+      "sent_oracle": 54.947277191968794,
+      "clause_oracle": 52.71461716937355,
+      "avg_clause_words": 6.244152880775813
+    },
+    {
+      "id": "9af413122026facd3fac",
+      "n_sent": 2606,
+      "n_clauses": 4578,
+      "sent_oracle": 33.51775011526049,
+      "clause_oracle": 37.199910253533766,
+      "avg_clause_words": 5.931411096548711
+    },
+    {
+      "id": "56be8076f4ec5f31c477",
+      "n_sent": 463,
+      "n_clauses": 407,
+      "sent_oracle": 12.875536480686698,
+      "clause_oracle": 10.588235294117645,
+      "avg_clause_words": 5.45945945945946
+    },
+    {
+      "id": "6020ce525148e50ada4a",
+      "n_sent": 8468,
+      "n_clauses": 10824,
+      "sent_oracle": 21.896072986909957,
+      "clause_oracle": 27.095748907429474,
+      "avg_clause_words": 6.317165558019217
+    },
+    {
+      "id": "b3727d2eca51194b03a4",
+      "n_sent": 7756,
+      "n_clauses": 9318,
+      "sent_oracle": 20.146904512067156,
+      "clause_oracle": 26.282722513089002,
+      "avg_clause_words": 6.149495599914145
+    },
+    {
+      "id": "6bf9167d66118c7ac488",
+      "n_sent": 8406,
+      "n_clauses": 12677,
+      "sent_oracle": 19.805194805194805,
+      "clause_oracle": 24.959481361426256,
+      "avg_clause_words": 6.269701033367516
+    },
+    {
+      "id": "7426d26b4902564aaddb",
+      "n_sent": 3448,
+      "n_clauses": 1872,
+      "sent_oracle": 20.039100684261975,
+      "clause_oracle": 21.814254859611232,
+      "avg_clause_words": 5.990918803418803
+    },
+    {
+      "id": "1a15d9914788598265a2",
+      "n_sent": 12826,
+      "n_clauses": 27389,
+      "sent_oracle": 22.91825821237586,
+      "clause_oracle": 30.303030303030305,
+      "avg_clause_words": 6.4690934316696485
+    },
+    {
+      "id": "91c829012c7c15b3532b",
+      "n_sent": 3049,
+      "n_clauses": 5769,
+      "sent_oracle": 25.193370165745854,
+      "clause_oracle": 30.366116295764535,
+      "avg_clause_words": 6.633732015947305
+    },
+    {
+      "id": "1dd8b552319b8e84c772",
+      "n_sent": 2205,
+      "n_clauses": 5552,
+      "sent_oracle": 27.045813586097943,
+      "clause_oracle": 35.44871794871795,
+      "avg_clause_words": 6.707132564841499
+    },
+    {
+      "id": "20516241cbfac764ee13",
+      "n_sent": 4773,
+      "n_clauses": 7729,
+      "sent_oracle": 29.365700861393897,
+      "clause_oracle": 33.2522303325223,
+      "avg_clause_words": 6.421658688057963
+    },
+    {
+      "id": "2247705df7068ed9d125",
+      "n_sent": 19,
+      "n_clauses": 24,
+      "sent_oracle": 20.359281437125745,
+      "clause_oracle": 21.19205298013245,
+      "avg_clause_words": 5.541666666666667
+    },
+    {
+      "id": "ed53c52c30abdb7ab1e6",
+      "n_sent": 522,
+      "n_clauses": 806,
+      "sent_oracle": 19.13303437967115,
+      "clause_oracle": 22.683706070287542,
+      "avg_clause_words": 6.7109181141439205
+    },
+    {
+      "id": "00a29fe5df5d00946e28",
+      "n_sent": 237,
+      "n_clauses": 454,
+      "sent_oracle": 18.290258449304176,
+      "clause_oracle": 24.016563146997928,
+      "avg_clause_words": 6.541850220264317
+    },
+    {
+      "id": "4612e6e68be4ad50fd49",
+      "n_sent": 14,
+      "n_clauses": 40,
+      "sent_oracle": 34.92063492063492,
+      "clause_oracle": 32.48407643312102,
+      "avg_clause_words": 7.0
+    },
+    {
+      "id": "31175fd33064f592f0c7",
+      "n_sent": 42,
+      "n_clauses": 54,
+      "sent_oracle": 35.9375,
+      "clause_oracle": 35.58897243107769,
+      "avg_clause_words": 6.5
+    },
+    {
+      "id": "b0a644cb3d432fcc3b43",
+      "n_sent": 16,
+      "n_clauses": 31,
+      "sent_oracle": 37.5,
+      "clause_oracle": 33.093525179856115,
+      "avg_clause_words": 6.806451612903226
+    },
+    {
+      "id": "8deaabac3ea0cf835a61",
+      "n_sent": 22,
+      "n_clauses": 38,
+      "sent_oracle": 33.88704318936877,
+      "clause_oracle": 33.587786259541986,
+      "avg_clause_words": 6.2894736842105265
+    },
+    {
+      "id": "b711dfd9044a1b7efffe",
+      "n_sent": 36,
+      "n_clauses": 47,
+      "sent_oracle": 44.81605351170568,
+      "clause_oracle": 32.450331125827816,
+      "avg_clause_words": 6.042553191489362
+    },
+    {
+      "id": "2a87852037726ed358f3",
+      "n_sent": 24,
+      "n_clauses": 40,
+      "sent_oracle": 39.8671096345515,
+      "clause_oracle": 27.397260273972602,
+      "avg_clause_words": 6.875
+    },
+    {
+      "id": "4b482d43aa82ee10f15a",
+      "n_sent": 88,
+      "n_clauses": 155,
+      "sent_oracle": 31.57894736842105,
+      "clause_oracle": 32.79678068410463,
+      "avg_clause_words": 6.574193548387097
+    },
+    {
+      "id": "e3484c347f1a61b74451",
+      "n_sent": 56,
+      "n_clauses": 92,
+      "sent_oracle": 34.44976076555024,
+      "clause_oracle": 30.079999999999995,
+      "avg_clause_words": 6.489130434782608
+    },
+    {
+      "id": "451690d91a47eaacc1c1",
+      "n_sent": 18,
+      "n_clauses": 47,
+      "sent_oracle": 38.196286472148536,
+      "clause_oracle": 38.308457711442784,
+      "avg_clause_words": 6.957446808510638
+    },
+    {
+      "id": "998646eb41e235a0cd5e",
+      "n_sent": 25,
+      "n_clauses": 52,
+      "sent_oracle": 40.416666666666664,
+      "clause_oracle": 38.01652892561984,
+      "avg_clause_words": 6.75
+    },
+    {
+      "id": "46384fe4db0042cf3964",
+      "n_sent": 38,
+      "n_clauses": 66,
+      "sent_oracle": 38.83495145631068,
+      "clause_oracle": 40.375586854460096,
+      "avg_clause_words": 7.0
+    },
+    {
+      "id": "f7be8dd4c9e791d8ad9f",
+      "n_sent": 7,
+      "n_clauses": 18,
+      "sent_oracle": 43.40425531914894,
+      "clause_oracle": 44.56521739130435,
+      "avg_clause_words": 6.666666666666667
+    },
+    {
+      "id": "4ddcb9c442fc7ee1992c",
+      "n_sent": 69,
+      "n_clauses": 129,
+      "sent_oracle": 32.16601815823606,
+      "clause_oracle": 32.13296398891966,
+      "avg_clause_words": 6.953488372093023
+    },
+    {
+      "id": "271d27441a83126bff57",
+      "n_sent": 29,
+      "n_clauses": 65,
+      "sent_oracle": 38.05309734513274,
+      "clause_oracle": 30.839002267573694,
+      "avg_clause_words": 7.6
+    },
+    {
+      "id": "b6f4020bfd5d5545f4fa",
+      "n_sent": 18,
+      "n_clauses": 49,
+      "sent_oracle": 38.97911832946635,
+      "clause_oracle": 39.467849223946786,
+      "avg_clause_words": 6.448979591836735
+    },
+    {
+      "id": "57f57fa578e1101be6df",
+      "n_sent": 19,
+      "n_clauses": 62,
+      "sent_oracle": 38.44961240310078,
+      "clause_oracle": 38.36065573770491,
+      "avg_clause_words": 7.112903225806452
+    },
+    {
+      "id": "8f7c93bb812310612b5b",
+      "n_sent": 18,
+      "n_clauses": 35,
+      "sent_oracle": 40.80267558528428,
+      "clause_oracle": 39.849624060150376,
+      "avg_clause_words": 7.257142857142857
+    },
+    {
+      "id": "f60bea29bc711a71b982",
+      "n_sent": 2240,
+      "n_clauses": 2326,
+      "sent_oracle": 14.893617021276597,
+      "clause_oracle": 18.1227143437627,
+      "avg_clause_words": 6.143164230438521
+    },
+    {
+      "id": "b82234fe1dc3af538b4a",
+      "n_sent": 308,
+      "n_clauses": 436,
+      "sent_oracle": 45.271629778672036,
+      "clause_oracle": 47.92731402612152,
+      "avg_clause_words": 6.348623853211009
+    },
+    {
+      "id": "bd3bc2a84415f64dd495",
+      "n_sent": 4763,
+      "n_clauses": 7876,
+      "sent_oracle": 32.469775474956826,
+      "clause_oracle": 36.36363636363636,
+      "avg_clause_words": 6.7049263585576435
+    },
+    {
+      "id": "fcc3aed39f47f42368c9",
+      "n_sent": 5280,
+      "n_clauses": 10099,
+      "sent_oracle": 25.88466579292267,
+      "clause_oracle": 32.60650788326065,
+      "avg_clause_words": 6.339241509060303
+    },
+    {
+      "id": "7fe789e9851d474ccea1",
+      "n_sent": 2206,
+      "n_clauses": 1732,
+      "sent_oracle": 17.407271391847228,
+      "clause_oracle": 19.612495057334918,
+      "avg_clause_words": 6.654157043879907
+    },
+    {
+      "id": "52cbc4f3db70f3837517",
+      "n_sent": 3206,
+      "n_clauses": 1626,
+      "sent_oracle": 16.4167916041979,
+      "clause_oracle": 17.297728178557197,
+      "avg_clause_words": 6.060270602706027
+    },
+    {
+      "id": "fd0f3948773a0e0801bd",
+      "n_sent": 6690,
+      "n_clauses": 20701,
+      "sent_oracle": 22.059973924380703,
+      "clause_oracle": 30.861618798955615,
+      "avg_clause_words": 7.126950388870103
+    },
+    {
+      "id": "2bfb1bad50cbf3401e7a",
+      "n_sent": 4099,
+      "n_clauses": 7060,
+      "sent_oracle": 30.03220611916264,
+      "clause_oracle": 34.04919953143304,
+      "avg_clause_words": 6.455524079320114
+    },
+    {
+      "id": "9a3c2bbcecb1216272a7",
+      "n_sent": 765,
+      "n_clauses": 1232,
+      "sent_oracle": 26.34989200863931,
+      "clause_oracle": 29.482948294829487,
+      "avg_clause_words": 6.526785714285714
+    },
+    {
+      "id": "4f7c64b948068dc028b4",
+      "n_sent": 6734,
+      "n_clauses": 10907,
+      "sent_oracle": 29.97832146175286,
+      "clause_oracle": 36.35800557448126,
+      "avg_clause_words": 6.394517282479142
+    },
+    {
+      "id": "f1d85274c3d5edb6bc4a",
+      "n_sent": 246,
+      "n_clauses": 443,
+      "sent_oracle": 20.0,
+      "clause_oracle": 26.51162790697675,
+      "avg_clause_words": 6.3250564334085775
+    },
+    {
+      "id": "b42774dae5f98d0b9550",
+      "n_sent": 1905,
+      "n_clauses": 2558,
+      "sent_oracle": 41.65366614664586,
+      "clause_oracle": 41.94029850746269,
+      "avg_clause_words": 6.810398749022674
+    },
+    {
+      "id": "f7118741b1545df782e8",
+      "n_sent": 368,
+      "n_clauses": 708,
+      "sent_oracle": 19.205298013245034,
+      "clause_oracle": 22.742474916387962,
+      "avg_clause_words": 6.90819209039548
+    },
+    {
+      "id": "f1cf4cd626317207ec9a",
+      "n_sent": 121,
+      "n_clauses": 243,
+      "sent_oracle": 26.691729323308266,
+      "clause_oracle": 28.893442622950822,
+      "avg_clause_words": 7.600823045267489
+    },
+    {
+      "id": "227875b98f9c9e092d39",
+      "n_sent": 54,
+      "n_clauses": 91,
+      "sent_oracle": 27.945205479452056,
+      "clause_oracle": 27.77777777777778,
+      "avg_clause_words": 6.582417582417582
+    },
+    {
+      "id": "7a5feaa01a2fb2eaf5f1",
+      "n_sent": 113,
+      "n_clauses": 174,
+      "sent_oracle": 21.56862745098039,
+      "clause_oracle": 26.203208556149733,
+      "avg_clause_words": 6.752873563218391
+    },
+    {
+      "id": "6966aa790fbd43c1ff16",
+      "n_sent": 108,
+      "n_clauses": 152,
+      "sent_oracle": 21.72701949860724,
+      "clause_oracle": 18.028169014084508,
+      "avg_clause_words": 6.6381578947368425
+    },
+    {
+      "id": "149106b628c1227abe08",
+      "n_sent": 65,
+      "n_clauses": 116,
+      "sent_oracle": 22.56809338521401,
+      "clause_oracle": 22.435897435897438,
+      "avg_clause_words": 7.379310344827586
+    },
+    {
+      "id": "9bec7d59d3c0ff438269",
+      "n_sent": 29,
+      "n_clauses": 36,
+      "sent_oracle": 31.970260223048324,
+      "clause_oracle": 32.47863247863248,
+      "avg_clause_words": 6.916666666666667
+    },
+    {
+      "id": "1dd0f28003c588493e57",
+      "n_sent": 39,
+      "n_clauses": 60,
+      "sent_oracle": 26.058631921824105,
+      "clause_oracle": 28.852459016393446,
+      "avg_clause_words": 6.666666666666667
+    },
+    {
+      "id": "2f116ff0f3b2351d5832",
+      "n_sent": 47,
+      "n_clauses": 85,
+      "sent_oracle": 26.222222222222218,
+      "clause_oracle": 27.10280373831776,
+      "avg_clause_words": 6.811764705882353
+    },
+    {
+      "id": "c71f84de3090d83633df",
+      "n_sent": 118,
+      "n_clauses": 164,
+      "sent_oracle": 26.911314984709477,
+      "clause_oracle": 30.724637681159418,
+      "avg_clause_words": 6.4573170731707314
+    },
+    {
+      "id": "30298b098058339fbd0c",
+      "n_sent": 49,
+      "n_clauses": 84,
+      "sent_oracle": 34.53237410071942,
+      "clause_oracle": 33.093525179856115,
+      "avg_clause_words": 6.107142857142857
+    },
+    {
+      "id": "c3c5bc46f655fa425b57",
+      "n_sent": 54,
+      "n_clauses": 93,
+      "sent_oracle": 28.000000000000004,
+      "clause_oracle": 25.675675675675674,
+      "avg_clause_words": 6.451612903225806
+    },
+    {
+      "id": "6d942505995752cc6805",
+      "n_sent": 58,
+      "n_clauses": 195,
+      "sent_oracle": 35.29411764705882,
+      "clause_oracle": 30.45977011494253,
+      "avg_clause_words": 8.507692307692308
+    },
+    {
+      "id": "b0cdbeeb589c271a1093",
+      "n_sent": 85,
+      "n_clauses": 171,
+      "sent_oracle": 29.973474801061005,
+      "clause_oracle": 33.37783711615487,
+      "avg_clause_words": 6.994152046783626
+    },
+    {
+      "id": "c7402e6454c9369b11f4",
+      "n_sent": 48,
+      "n_clauses": 85,
+      "sent_oracle": 34.36754176610979,
+      "clause_oracle": 30.769230769230766,
+      "avg_clause_words": 6.647058823529412
+    },
+    {
+      "id": "d5288fede435e3120093",
+      "n_sent": 108,
+      "n_clauses": 165,
+      "sent_oracle": 29.177718832891248,
+      "clause_oracle": 30.526315789473685,
+      "avg_clause_words": 6.466666666666667
+    },
+    {
+      "id": "09b81d9acaaadf8a9bff",
+      "n_sent": 100,
+      "n_clauses": 122,
+      "sent_oracle": 35.858585858585855,
+      "clause_oracle": 35.57951482479784,
+      "avg_clause_words": 6.385245901639344
+    },
+    {
+      "id": "c368bdf2797dba8cad96",
+      "n_sent": 26,
+      "n_clauses": 49,
+      "sent_oracle": 27.530364372469634,
+      "clause_oracle": 24.124513618677042,
+      "avg_clause_words": 6.918367346938775
+    },
+    {
+      "id": "283978a384c114e68c46",
+      "n_sent": 62,
+      "n_clauses": 145,
+      "sent_oracle": 28.65853658536586,
+      "clause_oracle": 28.84927066450567,
+      "avg_clause_words": 6.9655172413793105
+    },
+    {
+      "id": "4d59e81fd411d896ba6b",
+      "n_sent": 151,
+      "n_clauses": 239,
+      "sent_oracle": 27.882037533512065,
+      "clause_oracle": 25.66137566137566,
+      "avg_clause_words": 6.2552301255230125
+    },
+    {
+      "id": "9a05bfa23901e7f0f95d",
+      "n_sent": 1443,
+      "n_clauses": 2470,
+      "sent_oracle": 21.21409921671018,
+      "clause_oracle": 24.991464663707745,
+      "avg_clause_words": 6.88421052631579
+    },
+    {
+      "id": "d7905a5e86088ddf7f6e",
+      "n_sent": 4227,
+      "n_clauses": 4348,
+      "sent_oracle": 26.703841387856254,
+      "clause_oracle": 31.013051584835296,
+      "avg_clause_words": 5.728610855565777
+    },
+    {
+      "id": "85ebece29156774b40b7",
+      "n_sent": 5920,
+      "n_clauses": 21380,
+      "sent_oracle": 11.900958466453673,
+      "clause_oracle": 21.179302045728036,
+      "avg_clause_words": 7.068241347053321
+    },
+    {
+      "id": "e18eb32e7132afda8d43",
+      "n_sent": 97,
+      "n_clauses": 215,
+      "sent_oracle": 24.04809619238477,
+      "clause_oracle": 27.715355805243448,
+      "avg_clause_words": 6.46046511627907
+    },
+    {
+      "id": "1ffd3ea003fb6a6a7865",
+      "n_sent": 645,
+      "n_clauses": 1117,
+      "sent_oracle": 15.39351851851852,
+      "clause_oracle": 18.860759493670887,
+      "avg_clause_words": 6.322291853178156
+    },
+    {
+      "id": "510efb4c24b98368be81",
+      "n_sent": 7790,
+      "n_clauses": 3780,
+      "sent_oracle": 33.9139344262295,
+      "clause_oracle": 30.813673567645644,
+      "avg_clause_words": 5.391005291005291
+    },
+    {
+      "id": "dda4ee4fcc03f717fb9f",
+      "n_sent": 15739,
+      "n_clauses": 28880,
+      "sent_oracle": 22.538071065989847,
+      "clause_oracle": 30.80568720379147,
+      "avg_clause_words": 6.415373961218837
+    },
+    {
+      "id": "3eddbc4c7822e674da8f",
+      "n_sent": 275,
+      "n_clauses": 540,
+      "sent_oracle": 54.42404006677797,
+      "clause_oracle": 46.93572496263079,
+      "avg_clause_words": 6.4222222222222225
+    },
+    {
+      "id": "0aa701568867b11c4365",
+      "n_sent": 287,
+      "n_clauses": 486,
+      "sent_oracle": 12.758245741210583,
+      "clause_oracle": 13.949649195212546,
+      "avg_clause_words": 7.059670781893004
+    },
+    {
+      "id": "5650fe6afaa53798b46f",
+      "n_sent": 4993,
+      "n_clauses": 3672,
+      "sent_oracle": 18.6046511627907,
+      "clause_oracle": 20.088790233074363,
+      "avg_clause_words": 6.52995642701525
+    },
+    {
+      "id": "eb817d8f58f421a2cc36",
+      "n_sent": 5259,
+      "n_clauses": 5445,
+      "sent_oracle": 22.92337411461687,
+      "clause_oracle": 24.432576769025367,
+      "avg_clause_words": 5.871992653810835
+    },
+    {
+      "id": "151eb43bfdc87bba23c9",
+      "n_sent": 10757,
+      "n_clauses": 13987,
+      "sent_oracle": 20.737683776115553,
+      "clause_oracle": 26.82486458602012,
+      "avg_clause_words": 6.3509687567026525
+    },
+    {
+      "id": "a6bdf1199ff982373c82",
+      "n_sent": 6832,
+      "n_clauses": 17233,
+      "sent_oracle": 22.180146064376522,
+      "clause_oracle": 30.51490514905149,
+      "avg_clause_words": 6.982823652295015
+    },
+    {
+      "id": "8cba8bd86935df16bd4d",
+      "n_sent": 3761,
+      "n_clauses": 4848,
+      "sent_oracle": 20.441806791955162,
+      "clause_oracle": 24.573378839590443,
+      "avg_clause_words": 6.5466171617161715
+    },
+    {
+      "id": "58a2fcf9a8d56bf17b25",
+      "n_sent": 906,
+      "n_clauses": 1354,
+      "sent_oracle": 31.372549019607842,
+      "clause_oracle": 30.22727272727273,
+      "avg_clause_words": 6.505908419497785
+    },
+    {
+      "id": "e6cbbb8d6a6b36d8ee06",
+      "n_sent": 508,
+      "n_clauses": 657,
+      "sent_oracle": 24.228028503562946,
+      "clause_oracle": 25.366695427092324,
+      "avg_clause_words": 5.792998477929984
+    },
+    {
+      "id": "f39f2cd579d695c70bb3",
+      "n_sent": 618,
+      "n_clauses": 943,
+      "sent_oracle": 22.70795385549484,
+      "clause_oracle": 23.88955582232893,
+      "avg_clause_words": 6.59066808059385
+    },
+    {
+      "id": "3d8fa38b700692bd5827",
+      "n_sent": 1300,
+      "n_clauses": 537,
+      "sent_oracle": 19.05882352941176,
+      "clause_oracle": 15.989847715736042,
+      "avg_clause_words": 5.242085661080075
+    },
+    {
+      "id": "25aea370016b7ab1ad7b",
+      "n_sent": 8793,
+      "n_clauses": 18949,
+      "sent_oracle": 26.174314417594353,
+      "clause_oracle": 35.02855588795214,
+      "avg_clause_words": 6.736133832919943
+    },
+    {
+      "id": "e1eb5333ea3878cd59fe",
+      "n_sent": 3897,
+      "n_clauses": 1853,
+      "sent_oracle": 21.529968454258675,
+      "clause_oracle": 22.35494880546075,
+      "avg_clause_words": 5.500809498111171
+    },
+    {
+      "id": "90020de68c86593e8700",
+      "n_sent": 8278,
+      "n_clauses": 9716,
+      "sent_oracle": 27.128671033171347,
+      "clause_oracle": 30.10570824524313,
+      "avg_clause_words": 6.320399341292713
+    },
+    {
+      "id": "63501ccdba2f07316881",
+      "n_sent": 658,
+      "n_clauses": 1002,
+      "sent_oracle": 80.5435651478817,
+      "clause_oracle": 75.18796992481202,
+      "avg_clause_words": 5.983033932135728
+    },
+    {
+      "id": "8fabb15645d05dd524c0",
+      "n_sent": 1216,
+      "n_clauses": 2098,
+      "sent_oracle": 32.58426966292135,
+      "clause_oracle": 36.665131275909715,
+      "avg_clause_words": 6.470448045757864
+    },
+    {
+      "id": "ba73be2910375fdc3f84",
+      "n_sent": 2220,
+      "n_clauses": 5995,
+      "sent_oracle": 19.323671497584545,
+      "clause_oracle": 26.768377253814148,
+      "avg_clause_words": 6.7319432860717265
+    },
+    {
+      "id": "f9b4013b09e1366085cb",
+      "n_sent": 3225,
+      "n_clauses": 1437,
+      "sent_oracle": 34.053367217280815,
+      "clause_oracle": 28.985507246376812,
+      "avg_clause_words": 5.4203201113430755
+    },
+    {
+      "id": "282fa45f42aeb79a0970",
+      "n_sent": 39,
+      "n_clauses": 34,
+      "sent_oracle": 28.95622895622896,
+      "clause_oracle": 16.296296296296294,
+      "avg_clause_words": 5.852941176470588
+    },
+    {
+      "id": "4f09d296041712a82722",
+      "n_sent": 8188,
+      "n_clauses": 11317,
+      "sent_oracle": 18.635875402792696,
+      "clause_oracle": 24.973147153598283,
+      "avg_clause_words": 6.003711230891579
+    },
+    {
+      "id": "8252b86840283b8b7b9d",
+      "n_sent": 4075,
+      "n_clauses": 2219,
+      "sent_oracle": 66.57946370176586,
+      "clause_oracle": 52.992602555480836,
+      "avg_clause_words": 5.624605678233438
+    },
+    {
+      "id": "1d40a1de3987c4975751",
+      "n_sent": 539,
+      "n_clauses": 1036,
+      "sent_oracle": 24.04809619238477,
+      "clause_oracle": 29.39575394665215,
+      "avg_clause_words": 6.378378378378378
+    },
+    {
+      "id": "f637ebd7ca1728eec878",
+      "n_sent": 1829,
+      "n_clauses": 2534,
+      "sent_oracle": 48.13384813384813,
+      "clause_oracle": 43.188930983363534,
+      "avg_clause_words": 6.2028413575374906
+    },
+    {
+      "id": "f57a54bb9b02455de028",
+      "n_sent": 11301,
+      "n_clauses": 15689,
+      "sent_oracle": 22.932454695222408,
+      "clause_oracle": 29.01417738212991,
+      "avg_clause_words": 6.717509082796864
+    },
+    {
+      "id": "808795b355b3619a530f",
+      "n_sent": 246,
+      "n_clauses": 207,
+      "sent_oracle": 32.664756446991404,
+      "clause_oracle": 26.762589928057558,
+      "avg_clause_words": 5.661835748792271
+    },
+    {
+      "id": "8534dcf9f9f430788b5b",
+      "n_sent": 6515,
+      "n_clauses": 12482,
+      "sent_oracle": 19.415204678362574,
+      "clause_oracle": 27.83625730994152,
+      "avg_clause_words": 6.3225444640282005
+    },
+    {
+      "id": "aadaaab597ea6203c00d",
+      "n_sent": 110,
+      "n_clauses": 54,
+      "sent_oracle": 32.82442748091603,
+      "clause_oracle": 22.317596566523605,
+      "avg_clause_words": 5.777777777777778
+    }
+  ]
+}

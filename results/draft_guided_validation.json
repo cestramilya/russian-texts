@@ -1,0 +1,68 @@
+{
+  "aggregate": {
+    "draft_guided_r2": 4.966756065569596,
+    "oracle_r2": 34.21622418704731,
+    "draft_raw_r2": 5.062037385867681,
+    "words": 657.625,
+    "n_docs": 8,
+    "wall_seconds": 10.4
+  },
+  "docs": [
+    {
+      "id": "2a238914d0d33bc0c9a9",
+      "draft_guided_r2": 5.288461538461538,
+      "oracle_r2": 12.274368231046932,
+      "draft_raw_r2": 7.167955024595924,
+      "words": 422
+    },
+    {
+      "id": "e1f1ec8e5f24623d9fa5",
+      "draft_guided_r2": 4.892661008487269,
+      "oracle_r2": 30.0768386388584,
+      "draft_raw_r2": 3.9168665067945647,
+      "words": 646
+    },
+    {
+      "id": "572fdfe24fa1aca3f931",
+      "draft_guided_r2": 1.522359657469077,
+      "oracle_r2": 37.96498905908096,
+      "draft_raw_r2": 2.227934875749786,
+      "words": 111
+    },
+    {
+      "id": "170ac0e95efbe9da2e22",
+      "draft_guided_r2": 8.239700374531834,
+      "oracle_r2": 30.68783068783069,
+      "draft_raw_r2": 8.56327307326356,
+      "words": 705
+    },
+    {
+      "id": "5fc91facf4446dde4c08",
+      "draft_guided_r2": 3.8072575847709698,
+      "oracle_r2": 55.580524344569284,
+      "draft_raw_r2": 4.226044226044226,
+      "words": 844
+    },
+    {
+      "id": "b4aa18396ddac319f904",
+      "draft_guided_r2": 7.5,
+      "oracle_r2": 32.58741258741259,
+      "draft_raw_r2": 6.003898635477582,
+      "words": 793
+    },
+    {
+      "id": "77f4796ca3b851da5cfc",
+      "draft_guided_r2": 3.8613861386138613,
+      "oracle_r2": 19.476208041313168,
+      "draft_raw_r2": 3.863922721545569,
+      "words": 680
+    },
+    {
+      "id": "eab8cc207c6375a0cf82",
+      "draft_guided_r2": 4.622222222222222,
+      "oracle_r2": 55.081621906266456,
+      "draft_raw_r2": 4.526404023470243,
+      "words": 1060
+    }
+  ]
+}
